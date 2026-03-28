@@ -143,14 +143,16 @@ namespace Sample.PolicyRecordingBot.FrontEnd.Bot
         {
             base.Dispose(disposing);
 
-            this.audioSocket.AudioMediaReceived -= this.OnAudioMediaReceived;
+            if (this.audioSocket != null)
+            {
+                this.audioSocket.AudioMediaReceived -= this.OnAudioMediaReceived;
+            }
 
             if (this.videoSockets?.Any() == true)
             {
                 this.videoSockets.ForEach(videoSocket => videoSocket.VideoMediaReceived -= this.OnVideoMediaReceived);
             }
 
-            // Subscribe to the VBSS media.
             if (this.vbssSocket != null)
             {
                 this.mediaSession.VbssSocket.VideoMediaReceived -= this.OnVbssMediaReceived;

@@ -83,7 +83,7 @@ namespace Sample.PolicyRecordingBot.FrontEnd
                 var callStartOptions = new StartOptions();
                 foreach (var url in this.Configuration.CallControlListeningUrls)
                 {
-                    callStartOptions.Urls.Add(url.ToString());
+                    callStartOptions.Urls.Add(url);
                 }
 
                 this.callHttpServer = WebApp.Start(

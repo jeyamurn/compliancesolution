@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ServiceManifest Name="PolicyRecordingServicePkg"
+                 Version="1.0.0"
+                 xmlns="http://schemas.microsoft.com/2011/01/fabric"
+                 xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<ServiceTypes>
+		<StatelessServiceType ServiceTypeName="PolicyRecordingServiceType" />
+	</ServiceTypes>
+	<CodePackage Name="Code" Version="1.0.0">
+		<SetupEntryPoint>
+			<ExeHost>
+				<Program>MediaPlatformStartupScript.bat</Program>
+				<WorkingFolder>CodePackage</WorkingFolder>
+				<ConsoleRedirection FileRetentionCount="5" FileMaxSizeInKb="2048" />
+			</ExeHost>
+		</SetupEntryPoint>
+		<EntryPoint>
+			<ExeHost>
+				<Program>PolicyRecordingService.exe</Program>
+				<WorkingFolder>CodePackage</WorkingFolder>
+			</ExeHost>
+		</EntryPoint>
+	</CodePackage>
+	<ConfigPackage Name="Config" Version="1.0.0" />
+	<Resources>
+		<Endpoints>
+			<Endpoint Name="ServiceEndpoint" Protocol="https" Port="9441" Type="Input" />
+			<Endpoint Name="MediaEndpoint" Protocol="tcp" Port="13016" Type="Input" />
+		</Endpoints>
+	</Resources>
+</ServiceManifest>

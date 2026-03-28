@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ApplicationManifest xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ApplicationTypeName="PolicyRecordingBot.ServiceFabricType" ApplicationTypeVersion="1.0.0" xmlns="http://schemas.microsoft.com/2011/01/fabric">
+  <Parameters>
+    <Parameter Name="ServiceDNSName" DefaultValue="yourbotservice.cloudapp.azure.com" />
+    <Parameter Name="ServiceCNAME" DefaultValue="yourbotservice.cloudapp.azure.com" />
+    <Parameter Name="AadAppId" DefaultValue="YOUR-AAD-APP-ID-HERE" />
+    <Parameter Name="AadAppSecret" DefaultValue="YOUR-AAD-APP-SECRET-HERE" />
+    <Parameter Name="CallControlPublicPort" DefaultValue="9441" />
+    <Parameter Name="MediaPublicPort" DefaultValue="13016" />
+    <Parameter Name="MediaInternalPort" DefaultValue="8445" />
+    <Parameter Name="CertificateThumbprint" DefaultValue="YOUR-CERT-THUMBPRINT-HERE" />
+  </Parameters>
+  <ServiceManifestImport>
+    <ServiceManifestRef ServiceManifestName="PolicyRecordingServicePkg" ServiceManifestVersion="1.0.0" />
+    <ConfigOverrides>
+      <ConfigOverride Name="Config">
+        <Settings>
+          <Section Name="BotConfiguration">
+            <Parameter Name="ServiceDNSName" Value="crsfabricservice.southindia.cloudapp.azure.com" />
+            <Parameter Name="ServiceCNAME" Value="crsfabric.tekvizionlabs.com" />
+            <Parameter Name="AadAppId" Value="0ae890bd-718f-44ec-9f46-2fc8e8f7b911" />
+            <Parameter Name="AadAppSecret" Value="SO_8Q~aXEhrGaKLrzz3tF~CUA0Q5gdHbgInUNaIK" />
+            <Parameter Name="CallControlPublicPort" Value="9441" />
+            <Parameter Name="MediaPublicPort" Value="13016" />
+            <Parameter Name="MediaInternalPort" Value="8445" />
+            <Parameter Name="CertificateThumbprint" Value="1D500422676E6062A312CD45366846FD401A2EAC" />
+          </Section>
+        </Settings>
+      </ConfigOverride>
+    </ConfigOverrides>
+    <Policies>
+      <RunAsPolicy CodePackageRef="Code" UserRef="SetupAdminUser" EntryPointType="Setup" />
+      <RunAsPolicy CodePackageRef="Code" UserRef="SetupAdminUser" />
+    </Policies>
+  </ServiceManifestImport>
+  <Principals>
+    <Users>
+      <User Name="SetupAdminUser">
+        <MemberOf>
+          <SystemGroup Name="Administrators" />
+        </MemberOf>
+      </User>
+    </Users>
+  </Principals>
+</ApplicationManifest>

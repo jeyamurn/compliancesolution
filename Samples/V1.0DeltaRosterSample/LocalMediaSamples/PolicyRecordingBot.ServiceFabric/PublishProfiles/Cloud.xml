@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<PublishProfile xmlns="http://schemas.microsoft.com/2015/05/fabrictools">
+	<ClusterConnectionParameters
+	  ConnectionEndpoint="crsfabric.tekvizionlabs.com:19000"
+	  X509Credential="true"
+	  ServerCertThumbprint="AE7BB4E8B540D5F9922ACFDD8875AE76E9AEECD9"
+	  FindType="FindByThumbprint"
+	  FindValue="AE7BB4E8B540D5F9922ACFDD8875AE76E9AEECD9"
+	  StoreLocation="LocalMachine"
+	  StoreName="My" />
+	<ApplicationParameterFile Path="..\ApplicationParameters\Cloud.xml" />
+	<StartupServiceParameterFile Path="..\StartupServiceParameters\Cloud.xml" />
+	<CopyPackageParameters CompressPackage="true" />
+	<UpgradeDeployment Mode="Monitored" Enabled="true">
+		<Parameters UpgradeReplicaSetCheckTimeoutSec="1" Force="True" FailureAction="Rollback" />
+	</UpgradeDeployment>
+</PublishProfile>

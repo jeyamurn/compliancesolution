@@ -127,7 +127,7 @@ namespace Sample.PolicyRecordingBot.WorkerRole
         public string ServiceCname { get; private set; }
 
         /// <inheritdoc/>
-        public IEnumerable<Uri> CallControlListeningUrls { get; private set; }
+        public IEnumerable<string> CallControlListeningUrls { get; private set; }
 
         /// <inheritdoc/>
         public Uri CallControlBaseUrl { get; private set; }
@@ -193,7 +193,7 @@ namespace Sample.PolicyRecordingBot.WorkerRole
                 throw new ConfigurationException("AadAppSecret", "Update app.config in WorkerRole with BotSecret from the bot registration portal");
             }
 
-            List<Uri> controlListenUris = new List<Uri>();
+            List<string> controlListenUris = new List<string>();
             if (RoleEnvironment.IsEmulated)
             {
                 // Create structured config objects for service.
@@ -203,8 +203,8 @@ namespace Sample.PolicyRecordingBot.WorkerRole
                     HttpRouteConstants.CallSignalingRoutePrefix,
                     HttpRouteConstants.OnNotificationRequestRoute));
 
-                controlListenUris.Add(new Uri("https://" + defaultEndpoint.IPEndpoint.Address + ":" + DefaultPort + "/"));
-                controlListenUris.Add(new Uri("http://" + defaultEndpoint.IPEndpoint.Address + ":" + (DefaultPort + 1) + "/"));
+                controlListenUris.Add(("https://" + defaultEndpoint.IPEndpoint.Address + ":" + DefaultPort + "/"));
+                controlListenUris.Add(("http://" + defaultEndpoint.IPEndpoint.Address + ":" + (DefaultPort + 1) + "/"));
             }
             else
             {
@@ -216,14 +216,14 @@ namespace Sample.PolicyRecordingBot.WorkerRole
                     HttpRouteConstants.CallSignalingRoutePrefix,
                     HttpRouteConstants.OnNotificationRequestRoute));
 
-                controlListenUris.Add(new Uri("https://" + instanceCallControlIpEndpoint + "/"));
-                controlListenUris.Add(new Uri("https://" + defaultEndpoint.IPEndpoint + "/"));
+                controlListenUris.Add(("https://" + instanceCallControlIpEndpoint + "/"));
+                controlListenUris.Add(("https://" + defaultEndpoint.IPEndpoint + "/"));
             }
 
             this.TraceConfigValue("CallControlCallbackUri", this.CallControlBaseUrl);
             this.CallControlListeningUrls = controlListenUris;
 
-            foreach (Uri uri in this.CallControlListeningUrls)
+            foreach (string uri in this.CallControlListeningUrls)
             {
                 this.TraceConfigValue("Call control listening Uri", uri);
             }
