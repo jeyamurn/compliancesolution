@@ -7,7 +7,7 @@
     <Parameter Name="AadAppSecret" Value="SO_8Q~aXEhrGaKLrzz3tF~CUA0Q5gdHbgInUNaIK" />
     <Parameter Name="CallControlPublicPort" Value="9441" />
     <Parameter Name="MediaPublicPort" Value="13016" />
-    <Parameter Name="MediaInternalPort" Value="8445" />
+    <Parameter Name="MediaInternalPort" Value="13016" />
     <Parameter Name="CertificateThumbprint" Value="1D500422676E6062A312CD45366846FD401A2EAC" />
   </Parameters>
 </Application>

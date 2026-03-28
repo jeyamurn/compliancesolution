@@ -38,8 +38,15 @@ namespace Sample.PolicyRecordingBot.FrontEnd.Bot
         public BotMediaStream(ILocalMediaSession mediaSession, IGraphLogger logger)
             : base(logger)
         {
-            ArgumentVerifier.ThrowOnNullArgument(mediaSession, nameof(mediaSession));
-            ArgumentVerifier.ThrowOnNullArgument(logger, nameof(logger));
+            if (mediaSession == null)
+            {
+                throw new ArgumentNullException(nameof(mediaSession));
+            }
+
+            if (logger == null)
+            {
+                throw new ArgumentNullException(nameof(logger));
+            }
 
             this.mediaSession = mediaSession;
 
