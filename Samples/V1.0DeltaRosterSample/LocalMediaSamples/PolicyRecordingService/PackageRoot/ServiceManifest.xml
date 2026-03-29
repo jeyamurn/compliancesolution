@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ServiceManifest Name="PolicyRecordingServicePkg"
-                 Version="1.0.0"
+                 Version="1.0.3"
                  xmlns="http://schemas.microsoft.com/2011/01/fabric"
                  xmlns:xsd="http://www.w3.org/2001/XMLSchema"
                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 	<ServiceTypes>
 		<StatelessServiceType ServiceTypeName="PolicyRecordingServiceType" />
 	</ServiceTypes>
-	<CodePackage Name="Code" Version="1.0.0">
+	<CodePackage Name="Code" Version="1.0.3">
 		<SetupEntryPoint>
 			<ExeHost>
 				<Program>MediaPlatformStartupScript.bat</Program>
@@ -22,11 +22,10 @@
 			</ExeHost>
 		</EntryPoint>
 	</CodePackage>
-	<ConfigPackage Name="Config" Version="1.0.0" />
+	<ConfigPackage Name="Config" Version="1.0.3" />
 	<Resources>
 		<Endpoints>
 			<Endpoint Name="ServiceEndpoint" Protocol="https" Port="9441" Type="Input" />
-			<Endpoint Name="MediaEndpoint" Protocol="udp" Port="13016" Type="Input" />
 		</Endpoints>
 	</Resources>
 </ServiceManifest>

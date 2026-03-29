@@ -6,8 +6,8 @@
     <Parameter Name="AadAppId" Value="YOUR-AAD-APP-ID" />
     <Parameter Name="AadAppSecret" Value="YOUR-AAD-APP-SECRET" />
     <Parameter Name="CallControlPublicPort" Value="9441" />
-    <Parameter Name="MediaPublicPort" Value="13016" />
-    <Parameter Name="MediaInternalPort" Value="13016" />
+    <Parameter Name="MediaPublicPort" Value="13017" />
+    <Parameter Name="MediaInternalPort" Value="13017" />
     <Parameter Name="CertificateThumbprint" Value="YOUR-CERT-THUMBPRINT" />
   </Parameters>
 </Application>

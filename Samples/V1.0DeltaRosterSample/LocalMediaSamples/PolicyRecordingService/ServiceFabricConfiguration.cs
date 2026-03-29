@@ -81,7 +81,7 @@
                 {
                     CertificateThumbprint = cert.Thumbprint,
                     InstanceInternalPort = int.Parse(mediaInternalPort),
-                    InstancePublicIPAddress = IPAddress.Parse("52.140.63.12"),
+                    InstancePublicIPAddress = IPAddress.Any,
                     InstancePublicPort = int.Parse(mediaPublicPort),
                     ServiceFqdn = this.ServiceCname,
                 },
