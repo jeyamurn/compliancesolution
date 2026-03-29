@@ -26,6 +26,7 @@
 	<Resources>
 		<Endpoints>
 			<Endpoint Name="ServiceEndpoint" Protocol="https" Port="9441" Type="Input" />
+			<Endpoint Name="MediaEndpoint" Protocol="tcp" Port="13016" Type="Input" />
 		</Endpoints>
 	</Resources>
 </ServiceManifest>

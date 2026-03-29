@@ -20,7 +20,7 @@
         {
             this.context = context;
             this.logger = logger;
-            this.Initialize();
+            this.Initialize(GetMediaPlatformSettings());
         }
 
         public string ServiceDnsName { get; private set; }
@@ -32,7 +32,12 @@
         public string AadAppId { get; private set; }
         public string AadAppSecret { get; private set; }
 
-        public void Initialize()
+        public MediaPlatformSettings GetMediaPlatformSettings()
+        {
+            return MediaPlatformSettings;
+        }
+
+        public void Initialize(MediaPlatformSettings mediaPlatformSettings)
         {
             // Read from Settings.xml (Config package) instead of .cscfg
             var configPackage = this.context.CodePackageActivationContext
@@ -81,11 +86,13 @@
                 {
                     CertificateThumbprint = cert.Thumbprint,
                     InstanceInternalPort = int.Parse(mediaInternalPort),
-                    InstancePublicIPAddress = IPAddress.Any,
+                    InstancePublicIPAddress = IPAddress.Parse("52.140.63.12"),
                     InstancePublicPort = int.Parse(mediaPublicPort),
                     ServiceFqdn = this.ServiceCname,
+                   
                 },
                 ApplicationId = this.AadAppId,
+
             };
         }
 
