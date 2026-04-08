@@ -20,12 +20,12 @@
           <Section Name="BotConfiguration">
             <Parameter Name="ServiceDNSName" Value="crsfabricservice.southindia.cloudapp.azure.com" />
             <Parameter Name="ServiceCNAME" Value="crsfabric.tekvizionlabs.com" />
-            <Parameter Name="AadAppId" Value="0ae890bd-718f-44ec-9f46-2fc8e8f7b911" />
-            <Parameter Name="AadAppSecret" Value="SO_8Q~aXEhrGaKLrzz3tF~CUA0Q5gdHbgInUNaIK" />
+            <Parameter Name="AadAppId" Value="YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY" />
+            <Parameter Name="AadAppSecret" Value="XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" />
             <Parameter Name="CallControlPublicPort" Value="9441" />
             <Parameter Name="MediaPublicPort" Value="13016" />
             <Parameter Name="MediaInternalPort" Value="13016" />
-            <Parameter Name="CertificateThumbprint" Value="1D500422676E6062A312CD45366846FD401A2EAC" />
+            <Parameter Name="CertificateThumbprint" Value="FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF" />
             <Parameter Name="ParticipantCapacity" Value="45" />
             <Parameter Name="MediaPublicIPAddress" Value="52.140.63.12" />
           </Section>
