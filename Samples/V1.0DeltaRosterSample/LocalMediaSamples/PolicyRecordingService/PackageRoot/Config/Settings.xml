@@ -10,7 +10,7 @@
 		<Parameter Name="CallControlPublicPort" Value="9441" />
 		<Parameter Name="MediaPublicPort"       Value="13016" />
 		<Parameter Name="MediaInternalPort"     Value="13016" />
-		<Parameter Name="CertificateThumbprint" Value="FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFf" />
+		<Parameter Name="CertificateThumbprint" Value="FFFFFFFFFsadFFFFFFFFFFFFFFFFFFFFFf" />
 		<Parameter Name="ParticipantCapacity"   Value="45" />
 		<Parameter Name="MediaPublicIPAddress"  Value="52.140.63.12" />
 	</Section>s
