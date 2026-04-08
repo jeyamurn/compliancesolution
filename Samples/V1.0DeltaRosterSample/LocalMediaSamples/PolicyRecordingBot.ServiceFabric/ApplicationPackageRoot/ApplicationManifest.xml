@@ -9,7 +9,7 @@
     <Parameter Name="MediaPublicPort" DefaultValue="13016" />
     <Parameter Name="MediaInternalPort" DefaultValue="13016" />
     <Parameter Name="CertificateThumbprint" DefaultValue="YOUR-CERT-THUMBPRINT-HERE" />
-    <Parameter Name="ParticipantCapacity" DefaultValue="45" />
+    <Parameter Name="ParticipantCapacity" DefaultValue="44" />
     <Parameter Name="MediaPublicIPAddress" DefaultValue="52.140.63.12" />
   </Parameters>
   <ServiceManifestImport>
