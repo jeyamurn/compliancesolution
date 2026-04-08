@@ -47,7 +47,7 @@ namespace Sample.PolicyRecordingBot.FrontEnd.Bot
 
         private int recordingStatusIndex = -1;
 
-        private int participantsCount = 0;
+        private volatile int participantsCount = 0;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="CallHandler"/> class.
@@ -218,7 +218,7 @@ namespace Sample.PolicyRecordingBot.FrontEnd.Bot
         /// <param name="participantId">The id of the participant that left.</param>
         private void ParticipantLeft(Call call, string participantId)
         {
-            this.participantsCount--;
+            System.Threading.Interlocked.Decrement(ref this.participantsCount);
             this.GraphLogger.Info($"[{this.Call.Id}:The participant {participantId} has left with code {call?.ResultInfo?.Code} and subcode {call?.ResultInfo?.Subcode})");
         }
 
@@ -229,13 +229,14 @@ namespace Sample.PolicyRecordingBot.FrontEnd.Bot
         /// <returns>The response to participant joining notification.</returns>
         private ParticipantJoiningResponse ParticipantJoining(Call call)
         {
-            if (this.participantsCount < SampleConstants.GroupSize)
+            var current = System.Threading.Interlocked.Increment(ref this.participantsCount);
+            if (current <= (int)SampleConstants.GroupSize)
             {
-                this.participantsCount++;
                 return new AcceptJoinResponse();
             }
             else
             {
+                System.Threading.Interlocked.Decrement(ref this.participantsCount);
                 return new RejectJoinResponse()
                 {
                     Reason = RejectReason.Busy,

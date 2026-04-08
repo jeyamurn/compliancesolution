@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<ApplicationManifest xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ApplicationTypeName="PolicyRecordingBot.ServiceFabricType" ApplicationTypeVersion="1.0.3" xmlns="http://schemas.microsoft.com/2011/01/fabric">
+<ApplicationManifest xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ApplicationTypeName="PolicyRecordingBot.ServiceFabricType" ApplicationTypeVersion="1.0.6" xmlns="http://schemas.microsoft.com/2011/01/fabric">
   <Parameters>
     <Parameter Name="ServiceDNSName" DefaultValue="yourbotservice.cloudapp.azure.com" />
     <Parameter Name="ServiceCNAME" DefaultValue="yourbotservice.cloudapp.azure.com" />
@@ -9,9 +9,11 @@
     <Parameter Name="MediaPublicPort" DefaultValue="13016" />
     <Parameter Name="MediaInternalPort" DefaultValue="13016" />
     <Parameter Name="CertificateThumbprint" DefaultValue="YOUR-CERT-THUMBPRINT-HERE" />
+    <Parameter Name="ParticipantCapacity" DefaultValue="45" />
+    <Parameter Name="MediaPublicIPAddress" DefaultValue="52.140.63.12" />
   </Parameters>
   <ServiceManifestImport>
-    <ServiceManifestRef ServiceManifestName="PolicyRecordingServicePkg" ServiceManifestVersion="1.0.3" />
+    <ServiceManifestRef ServiceManifestName="PolicyRecordingServicePkg" ServiceManifestVersion="1.0.6" />
     <ConfigOverrides>
       <ConfigOverride Name="Config">
         <Settings>
@@ -24,6 +26,8 @@
             <Parameter Name="MediaPublicPort" Value="13016" />
             <Parameter Name="MediaInternalPort" Value="13016" />
             <Parameter Name="CertificateThumbprint" Value="1D500422676E6062A312CD45366846FD401A2EAC" />
+            <Parameter Name="ParticipantCapacity" Value="45" />
+            <Parameter Name="MediaPublicIPAddress" Value="52.140.63.12" />
           </Section>
         </Settings>
       </ConfigOverride>

@@ -11,16 +11,18 @@
     using System.Net;
     using System.Security.Cryptography.X509Certificates;
 
-    internal class ServiceFabricConfiguration : IConfiguration
+    internal class ServiceFabricConfiguration : IConfiguration, IDisposable
     {
         private readonly StatelessServiceContext context;
         private readonly IGraphLogger logger;
 
-        public ServiceFabricConfiguration(StatelessServiceContext context, IGraphLogger logger)
+        public ServiceFabricConfiguration(
+            StatelessServiceContext context,
+            IGraphLogger logger)
         {
             this.context = context;
             this.logger = logger;
-            this.Initialize(GetMediaPlatformSettings());
+            this.LoadConfiguration();
         }
 
         public string ServiceDnsName { get; private set; }
@@ -33,84 +35,69 @@
         public string AadAppSecret { get; private set; }
 
         public MediaPlatformSettings GetMediaPlatformSettings()
-        {
-            return MediaPlatformSettings;
-        }
+            => this.MediaPlatformSettings;
 
-        public void Initialize(MediaPlatformSettings mediaPlatformSettings)
+        private void LoadConfiguration()
         {
-            // Read from Settings.xml (Config package) instead of .cscfg
             var configPackage = this.context.CodePackageActivationContext
-                                    .GetConfigurationPackageObject("Config");
-            var settings = configPackage.Settings.Sections["BotConfiguration"].Parameters;
+                .GetConfigurationPackageObject("Config");
+            var settings = configPackage.Settings
+                .Sections["BotConfiguration"].Parameters;
 
             this.ServiceDnsName = settings["ServiceDNSName"].Value;
             this.ServiceCname = settings["ServiceCNAME"].Value;
             this.AadAppId = settings["AadAppId"].Value;
             this.AadAppSecret = settings["AadAppSecret"].Value;
 
-            string callControlPort = settings["CallControlPublicPort"].Value;
-            string mediaPublicPort = settings["MediaPublicPort"].Value;
-            string mediaInternalPort = settings["MediaInternalPort"].Value;
-            string certThumbprint = settings["CertificateThumbprint"].Value;
+            var callControlPort = settings["CallControlPublicPort"].Value;
+            var mediaPublicPort = settings["MediaPublicPort"].Value;
+            var mediaInternalPort = settings["MediaInternalPort"].Value;
+            var certThumbprint = settings["CertificateThumbprint"].Value;
+            var mediaPublicIP = settings["MediaPublicIPAddress"].Value;
 
-            // Build callback URL (same logic as AzureConfiguration)
-            this.CallControlBaseUrl = new Uri(string.Format(
-                "https://{0}:{1}/{2}/{3}",
-                this.ServiceCname,
-                callControlPort,
-                HttpRouteConstants.CallSignalingRoutePrefix,
-                HttpRouteConstants.OnNotificationRequestRoute));
+            // Signaling callback URL — Teams posts notifications here
+            this.CallControlBaseUrl = new Uri(
+                $"https://{this.ServiceCname}:{callControlPort}" +
+                $"/{HttpRouteConstants.CallSignalingRoutePrefix}" +
+                $"/{HttpRouteConstants.OnNotificationRequestRoute}");
 
             this.PlaceCallEndpointUrl = new Uri("https://graph.microsoft.com/v1.0");
 
-            // Build listening URLs
-            /* var listenUris = new List<Uri>
-             {
-                 //new Uri($"https://{this.ServiceDnsName}:{callControlPort}/")
-                 new Uri($"https://0.0.0.0:{callControlPort}/")
-             };*/
-
-            var listenUris = new List<string>
+            // Bot listens on all interfaces on the signaling port
+            this.CallControlListeningUrls = new[]
             {
                 $"https://+:{callControlPort}/"
             };
-            this.CallControlListeningUrls = listenUris;
 
-            // Load certificate from local machine store (same as before)
-            var cert = GetCertificate(certThumbprint);
+            // Validate cert exists before starting
+            this.ValidateCertificate(certThumbprint);
 
-            this.MediaPlatformSettings = new MediaPlatformSettings()
+            // Media platform settings
+            this.MediaPlatformSettings = new MediaPlatformSettings
             {
-                MediaPlatformInstanceSettings = new MediaPlatformInstanceSettings()
-                {
-                    CertificateThumbprint = cert.Thumbprint,
-                    InstanceInternalPort = int.Parse(mediaInternalPort),
-                    InstancePublicIPAddress = IPAddress.Parse("52.140.63.12"),
-                    InstancePublicPort = int.Parse(mediaPublicPort),
-                    ServiceFqdn = this.ServiceCname,
-                   
-                },
                 ApplicationId = this.AadAppId,
-
+                MediaPlatformInstanceSettings = new MediaPlatformInstanceSettings
+                {
+                    CertificateThumbprint = certThumbprint,
+                    InstancePublicIPAddress = IPAddress.Parse(mediaPublicIP),
+                    InstancePublicPort = int.Parse(mediaPublicPort),
+                    InstanceInternalPort = int.Parse(mediaInternalPort),
+                    ServiceFqdn = this.ServiceCname, // NOT ServiceCname
+                }
             };
         }
 
-        public void Dispose() { }
-
-        private X509Certificate2 GetCertificate(string thumbprint)
+        private void ValidateCertificate(string thumbprint)
         {
-            var store = new X509Store(StoreName.My, StoreLocation.LocalMachine);
+            using var store = new X509Store(StoreName.My, StoreLocation.LocalMachine);
             store.Open(OpenFlags.ReadOnly);
-            try
-            {
-                var certs = store.Certificates.Find(
-                    X509FindType.FindByThumbprint, thumbprint, validOnly: false);
-                if (certs.Count != 1)
-                    throw new Exception($"Certificate with thumbprint {thumbprint} not found.");
-                return certs[0];
-            }
-            finally { store.Close(); }
+            var certs = store.Certificates.Find(
+                X509FindType.FindByThumbprint, thumbprint, validOnly: false);
+            if (certs.Count != 1)
+                throw new InvalidOperationException(
+                    $"Certificate {thumbprint} not found in LocalMachine\\My store.");
         }
+
+        public void Dispose() { } // MediaPlatform.Shutdown() belongs in PolicyRecordingService
     }
 }

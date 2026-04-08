@@ -208,14 +208,12 @@ namespace Sample.PolicyRecordingBot.FrontEnd.Bot
                     endpointType = call.Resource.Source.EndpointType;
                 }
 
-                IMediaSession mediaSession = Guid.TryParse(call.Id, out Guid callId)
-                    ? this.CreateLocalMediaSession(callId)
-                    : this.CreateLocalMediaSession();
+                IMediaSession mediaSession = this.CreateLocalMediaSession();
 
                 // Answer call
                 call?.AnswerAsync(mediaSession: mediaSession, participantCapacity: (int)SampleConstants.GroupSize, isDeltaRosterPublishEnabled: true).ForgetAndLogExceptionAsync(
                     call.GraphLogger,
-                    $"Answering call {call.Id} with scenario {call.ScenarioId}.");
+                    $"Answering call {call.ScenarioId}");
             });
         }
 
